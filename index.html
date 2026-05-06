@@ -1,0 +1,1496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Business Laws — 10-Hour Exam Crammer</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&display=swap');
+
+  :root {
+    --bg: #0e0d0b;
+    --card: #161510;
+    --border: #2a2620;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --amber: #d4872a;
+    --cream: #f0e8d5;
+    --muted: #8a7d68;
+    --red: #c44a3a;
+    --green: #4a8c5c;
+    --blue: #3a7ab8;
+    --purple: #7a5ab8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  /* HEADER */
+  .site-header {
+    background: linear-gradient(135deg, #1a1508 0%, #0e0d0b 60%);
+    border-bottom: 2px solid var(--gold);
+    padding: 32px 40px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .site-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: var(--gold-light);
+    letter-spacing: 0.02em;
+  }
+  .site-header .sub {
+    font-size: 0.8rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .badge {
+    background: var(--red);
+    color: #fff;
+    font-size: 0.7rem;
+    font-family: monospace;
+    padding: 3px 10px;
+    border-radius: 2px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  /* NAV */
+  .toc {
+    background: #13120f;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 40px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+  }
+  .toc a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .toc a:hover { color: var(--gold); }
+
+  /* MAIN LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 40px 80px; }
+
+  /* SECTION */
+  .unit {
+    margin-bottom: 60px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .unit-header {
+    background: linear-gradient(90deg, #1e1a10 0%, #161510 100%);
+    border-bottom: 2px solid var(--gold);
+    padding: 20px 28px;
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .unit-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    color: var(--gold);
+    line-height: 1;
+    opacity: 0.5;
+  }
+  .unit-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--gold-light);
+  }
+  .unit-marks {
+    margin-left: auto;
+    background: var(--amber);
+    color: #fff;
+    font-size: 0.75rem;
+    font-family: monospace;
+    padding: 4px 12px;
+    border-radius: 2px;
+  }
+  .unit-body { padding: 28px; }
+
+  /* SUBTOPIC */
+  .topic {
+    margin-bottom: 36px;
+    padding-bottom: 36px;
+    border-bottom: 1px solid var(--border);
+  }
+  .topic:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .topic-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--amber);
+  }
+
+  /* DEFINITION BOX */
+  .defn {
+    background: #1a1a12;
+    border: 1px solid #2e2a1c;
+    border-left: 4px solid var(--gold);
+    padding: 14px 18px;
+    margin: 14px 0;
+    border-radius: 0 4px 4px 0;
+    font-style: italic;
+    color: var(--cream);
+  }
+  .defn strong { color: var(--gold-light); font-style: normal; }
+
+  /* EXAM ANSWER BLOCK */
+  .exam-answer {
+    background: #121210;
+    border: 1px solid #2a2830;
+    border-top: 3px solid var(--blue);
+    border-radius: 4px;
+    margin: 16px 0;
+    overflow: hidden;
+  }
+  .ea-header {
+    background: #1a1820;
+    padding: 10px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ea-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--blue);
+    font-family: monospace;
+  }
+  .ea-q {
+    font-size: 0.88rem;
+    color: #aaa;
+    font-style: italic;
+  }
+  .ea-body { padding: 18px; }
+  .ea-body p { margin-bottom: 10px; }
+  .ea-body p:last-child { margin-bottom: 0; }
+
+  /* LISTS */
+  ul.points, ol.points {
+    padding-left: 22px;
+    margin: 10px 0;
+  }
+  ul.points li, ol.points li {
+    margin-bottom: 6px;
+  }
+  ul.points li::marker { color: var(--amber); }
+  ol.points li::marker { color: var(--gold); }
+
+  /* TABLE */
+  table.compare {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0;
+    font-size: 0.87rem;
+  }
+  table.compare th {
+    background: #1e1a10;
+    color: var(--gold-light);
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid var(--border);
+    font-family: 'Playfair Display', serif;
+  }
+  table.compare td {
+    padding: 9px 14px;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  table.compare tr:nth-child(even) td { background: #13120f; }
+
+  /* HIGHLIGHT CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip {
+    font-size: 0.78rem;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid;
+    font-family: monospace;
+    letter-spacing: 0.05em;
+  }
+  .chip.gold { color: var(--gold); border-color: var(--gold); }
+  .chip.red { color: var(--red); border-color: var(--red); }
+  .chip.green { color: var(--green); border-color: var(--green); }
+  .chip.blue { color: var(--blue); border-color: var(--blue); }
+  .chip.purple { color: var(--purple); border-color: var(--purple); }
+
+  /* CASE LAW */
+  .case-law {
+    background: #14100a;
+    border: 1px solid #2a2010;
+    border-left: 4px solid var(--amber);
+    padding: 12px 16px;
+    margin: 10px 0;
+    border-radius: 0 4px 4px 0;
+    font-size: 0.87rem;
+  }
+  .case-law .case-name { color: var(--amber); font-weight: 600; font-style: italic; }
+  .case-law .case-held { color: #bbb; margin-top: 4px; }
+
+  /* SECTION DIVIDER */
+  .sec-divider {
+    text-align: center;
+    padding: 10px 0;
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  h4 { color: var(--gold-light); margin: 14px 0 6px; font-family: 'Playfair Display', serif; font-size: 0.95rem; }
+
+  .highlight { color: var(--amber); font-weight: 600; }
+  .section-num { color: var(--muted); font-size: 0.78rem; font-family: monospace; }
+
+  /* QUICK RECALL BOX */
+  .recall-box {
+    background: #0e1810;
+    border: 1px solid #1e3020;
+    border-left: 4px solid var(--green);
+    padding: 14px 18px;
+    border-radius: 0 4px 4px 0;
+    margin: 14px 0;
+  }
+  .recall-box .rb-title {
+    color: var(--green);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: monospace;
+    margin-bottom: 8px;
+  }
+
+  /* CHEATSHEET GRID */
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+    margin: 16px 0;
+  }
+  .cheat-card {
+    background: #13120f;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 16px;
+  }
+  .cheat-card h5 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold);
+    font-size: 0.88rem;
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 6px;
+  }
+  .cheat-card ul { padding-left: 18px; font-size: 0.83rem; }
+  .cheat-card ul li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div>
+    <div class="sub">BBA IV Semester · Indian Contract Act 1872 + Companies Act 2013</div>
+    <h1>Business Laws — Complete Exam Crammer</h1>
+  </div>
+  <span class="badge">10-Hour Sprint</span>
+</header>
+
+<nav class="toc">
+  <a href="#intro">Intro to Law</a>
+  <a href="#contract">Valid Contract</a>
+  <a href="#offer">Offer & Acceptance</a>
+  <a href="#capacity">Capacity</a>
+  <a href="#consent">Free Consent</a>
+  <a href="#void">Void Agreements</a>
+  <a href="#contingent">Contingent</a>
+  <a href="#performance">Performance</a>
+  <a href="#discharge">Discharge</a>
+  <a href="#indemnity">Indemnity</a>
+  <a href="#guarantee">Guarantee</a>
+  <a href="#agency">Agency</a>
+  <a href="#partnership">Partnership</a>
+  <a href="#company">Company Law</a>
+</nav>
+
+<div class="container">
+
+<!-- ============================================================ UNIT 1 -->
+<div class="unit" id="intro">
+  <div class="unit-header">
+    <span class="unit-num">01</span>
+    <span class="unit-title">Introduction to Law & Mercantile Law</span>
+    <span class="unit-marks">5–10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Meaning & Definition of Law</div>
+      <div class="defn"><strong>Austin:</strong> "A Law is a rule of conduct imposed and enforced by the sovereign."</div>
+      <div class="defn"><strong>Salmond:</strong> "Law is the body of principles recognized and applied by the state in the administration of Justice."</div>
+      <div class="defn"><strong>Woodrow Wilson:</strong> Law is that portion of established habit and thought of mankind which has gained distinct recognition in the shape of uniform rules backed by authority and power of government.</div>
+      <p style="margin-top:12px">The Latin maxim <span class="highlight">Ignorantia Juris non excusat</span> — "Ignorance of law is no excuse." You cannot use not knowing the law as a defence.</p>
+      <h4>Objects of Law</h4>
+      <ul class="points">
+        <li>Bring order to society</li>
+        <li>Establish socio-economic justice</li>
+        <li>Act as harbinger of social change</li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Sources of Law</div>
+      <ol class="points">
+        <li>Customs &amp; Usage</li>
+        <li>Religion &amp; Morality</li>
+        <li>Legislation (Parliament)</li>
+        <li>Delegated Legislation</li>
+        <li>Judicial Decisions (Precedents)</li>
+        <li>Equity (natural justice)</li>
+        <li>Scientific Commentaries</li>
+      </ol>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Mercantile Law</div>
+      <div class="exam-answer">
+        <div class="ea-header">
+          <span class="ea-label">Full Answer Template</span>
+          <span class="ea-q">"What is Mercantile Law? What are its sources?" (5M)</span>
+        </div>
+        <div class="ea-body">
+          <p>Mercantile Law (also called Business Law or Commercial Law) is that branch of law which regulates commercial activities and transactions in an economy. It defines the rights and obligations of parties to commercial transactions.</p>
+          <p>In India, it includes the <strong>Indian Contract Act 1872</strong>, the <strong>Partnership Act 1932</strong>, the <strong>Sale of Goods Act 1930</strong>, the <strong>Negotiable Instruments Act 1881</strong>, the <strong>Companies Act 2013</strong>, and other statutes that govern trade or commerce. Parties can be individuals, companies, or partnership firms.</p>
+          <p><strong>Sources of Mercantile Law in India:</strong></p>
+          <ol class="points">
+            <li><strong>English Commercial Law</strong> — Common law of England, principles of equity (natural justice), customs and usage, and statute law. English law forms the foundation since Indian commercial law was largely codified during British rule.</li>
+            <li><strong>Indian Statute Law</strong> — Acts passed by the Indian Parliament: Indian Contract Act 1872, Partnership Act 1932, Sale of Goods Act 1930, Companies Act 2013, etc.</li>
+            <li><strong>Judicial Precedents</strong> — Earlier decisions of courts that must be equally applicable in similar future cases unless circumstances have changed. This principle is called <em>stare decisis</em>.</li>
+            <li><strong>Customs &amp; Usage</strong> — Trade practices that are not inconsistent with any Act are recognized. Example: The <em>Hundi</em>, a traditional Indian instrument similar to the bill of exchange, is recognized by custom though not covered under the Negotiable Instruments Act 1881.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 2 -->
+<div class="unit" id="contract">
+  <div class="unit-header">
+    <span class="unit-num">02</span>
+    <span class="unit-title">Meaning, Essentials & Types of Valid Contract</span>
+    <span class="unit-marks">10–15 Marks</span>
+  </div>
+  <div class="unit-body">
+
+    <div class="topic">
+      <div class="topic-title">Meaning of Contract</div>
+      <div class="defn">Section 2(h) ICA: <strong>"An agreement enforceable by law is a contract."</strong></div>
+      <p>The formula: <span class="highlight">Contract = Agreement + Legal Enforceability</span></p>
+      <p>And: <span class="highlight">Agreement = Offer + Acceptance</span></p>
+      <div class="recall-box">
+        <div class="rb-title">⚡ Key Principle</div>
+        "All contracts are agreements but all agreements are not contracts." A social promise (e.g. pocket money) is an agreement but not a contract because it lacks legal enforceability.
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">10 Essentials of a Valid Contract — Section 10</div>
+      <div class="exam-answer">
+        <div class="ea-header">
+          <span class="ea-label">Full Answer Template</span>
+          <span class="ea-q">"Explain the essentials of a valid contract." (10M)</span>
+        </div>
+        <div class="ea-body">
+          <p>Section 10 of the Indian Contract Act, 1872 states: <em>"All agreements are contracts if they are made by the free consent of parties competent to contract, for a lawful consideration and with a lawful object, and are not hereby expressly declared to be void."</em></p>
+          <p>The ten essentials are:</p>
+          <ol class="points">
+            <li><strong>Intention to Create Legal Relations</strong> — The parties must intend to create a legal relationship. Domestic and social agreements (e.g. a father's promise to pay pocket money — <em>Balfour v. Balfour</em>) are NOT enforceable. Commercial agreements are presumed to be intended as legally binding.</li>
+            <li><strong>Lawful Object</strong> — The object of the agreement must be lawful (Section 23). It must not be forbidden by law, fraudulent, immoral, or against public policy. Example: A contract to smuggle goods is void.</li>
+            <li><strong>Not Expressly Declared Void</strong> — The agreement must not be one of those declared void under Sections 23–30 and Section 56 (e.g., agreements in restraint of trade, wagering agreements).</li>
+            <li><strong>Proper Offer and Acceptance</strong> — There must be a lawful offer by one party and an unconditional acceptance by the other. Both must be communicated (Sections 3–9).</li>
+            <li><strong>Consensus Ad Idem</strong> — Both parties must agree on the same thing in the same sense (Section 13). There must be a meeting of minds.</li>
+            <li><strong>Free Consent</strong> — Consent must be free and not obtained by coercion, undue influence, fraud, misrepresentation, or mistake (Sections 14–22).</li>
+            <li><strong>Capacity of Parties</strong> — Section 11: Every person competent to contract must be of the age of majority (18 years), of sound mind, and not disqualified by law (e.g., not an alien enemy or insolvent).</li>
+            <li><strong>Possibility of Performance</strong> — The act agreed upon must be capable of being performed. An agreement to do an impossible act is void (Section 56).</li>
+            <li><strong>Lawful Consideration</strong> — Section 2(d): Consideration means "something in return." It can be past, present, or future. It need not be adequate but must be real, legal, and not illusory.</li>
+            <li><strong>Legal Formalities</strong> — The contract can be oral or written. However, certain contracts (e.g., sale of immovable property) require writing, registration, and witnesses as required by specific laws.</li>
+          </ol>
+          <p><em>Conclusion:</em> If any of these essentials is absent, the agreement may be void, voidable, or unenforceable depending on which element is missing.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Types of Contracts</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>Based on Validity</h5>
+          <ul>
+            <li><strong>Valid:</strong> All essentials fulfilled</li>
+            <li><strong>Void ab initio:</strong> Invalid from beginning (e.g. with minor)</li>
+            <li><strong>Voidable:</strong> Valid till one party avoids it (e.g. obtained by fraud)</li>
+            <li><strong>Illegal:</strong> Forbidden by law; punishable</li>
+            <li><strong>Unenforceable:</strong> Valid but has technical defect</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Based on Formation</h5>
+          <ul>
+            <li><strong>Express:</strong> Written or oral</li>
+            <li><strong>Implied:</strong> Inferred from conduct/circumstances</li>
+            <li><strong>Quasi-Contract:</strong> Created by law (Secs 68–72) — no real agreement but law imposes obligation</li>
+            <li><strong>E-Contract:</strong> Online/electronic</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Based on Performance</h5>
+          <ul>
+            <li><strong>Executed:</strong> Both parties fully performed</li>
+            <li><strong>Executory:</strong> Both yet to perform (= Bilateral)</li>
+            <li><strong>Unilateral:</strong> One party performed, other yet to</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 3 -->
+<div class="unit" id="offer">
+  <div class="unit-header">
+    <span class="unit-num">03</span>
+    <span class="unit-title">Offer &amp; Acceptance</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Offer (Proposal) — Section 2(a)</div>
+      <div class="defn">When one person <strong>signifies to another his willingness to do or to abstain from doing anything</strong>, with a view to obtaining the assent of that other, he is said to make a <strong>proposal</strong>.</div>
+      <h4>Essentials of a Valid Offer</h4>
+      <ol class="points">
+        <li>May be express (written/spoken) or implied (by conduct)</li>
+        <li>Must be made with intention to enter into legal relations</li>
+        <li>Must be clear, definite and not vague</li>
+        <li>An invitation to offer (e.g. display in a shop, advertisement) is NOT an offer</li>
+        <li>May be specific (to one person) or general (to public — e.g. reward notice)</li>
+        <li>Must be communicated to the offeree</li>
+        <li>Should not contain a term whose non-compliance amounts to acceptance</li>
+      </ol>
+      <h4>Types of Offer</h4>
+      <div class="chips">
+        <span class="chip gold">Express</span>
+        <span class="chip gold">Implied</span>
+        <span class="chip blue">Cross Offer (no contract)</span>
+        <span class="chip red">Counter Offer (new offer)</span>
+        <span class="chip green">General Offer</span>
+        <span class="chip purple">Specific Offer</span>
+        <span class="chip gold">Standing Offer</span>
+        <span class="chip red">Invitation to Offer</span>
+      </div>
+      <h4>Lapse of Offer</h4>
+      <ul class="points">
+        <li>After stipulated or reasonable time</li>
+        <li>By rejection by offeree</li>
+        <li>Death or insanity of offeror/offeree before acceptance</li>
+        <li>By revocation before acceptance</li>
+        <li>By subsequent illegality or destruction of subject matter</li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Acceptance — Section 2(b)</div>
+      <div class="defn">When the person to whom the proposal is made <strong>signifies his assent thereto</strong>, the proposal is said to be accepted. A proposal when accepted becomes a <strong>promise</strong>.</div>
+      <h4>Essentials of Valid Acceptance</h4>
+      <ol class="points">
+        <li>Given by the offeree only</li>
+        <li>Must be <strong>absolute and unqualified</strong> (any condition = counter offer)</li>
+        <li>Must be expressed in usual and reasonable manner</li>
+        <li>Must be communicated by the acceptor</li>
+        <li>Must be given within reasonable time before offer lapses</li>
+        <li>Must succeed the offer (cannot precede it)</li>
+        <li>Rejected offers cannot be accepted unless renewed</li>
+      </ol>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Communication of Offer &amp; Acceptance — Sections 3–5</div>
+      <table class="compare">
+        <tr><th>Item</th><th>Communication Complete When…</th></tr>
+        <tr><td>Proposal</td><td>It comes to the knowledge of the person to whom it is made</td></tr>
+        <tr><td>Acceptance (against proposer)</td><td>When it is put in course of transmission (posted) so as to be out of acceptor's power</td></tr>
+        <tr><td>Acceptance (against acceptor)</td><td>When it comes to knowledge of proposer</td></tr>
+        <tr><td>Revocation of offer</td><td>When put in transmission <em>and</em> when it reaches the other party</td></tr>
+      </table>
+      <div class="recall-box">
+        <div class="rb-title">⚡ Rule of Thumb</div>
+        Offer can be revoked before acceptance is transmitted. Acceptance can be revoked before it reaches the proposer. (Section 5)
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 4 -->
+<div class="unit" id="capacity">
+  <div class="unit-header">
+    <span class="unit-num">04</span>
+    <span class="unit-title">Capacity of Parties &amp; Consideration</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Capacity to Contract — Section 11</div>
+      <div class="defn">Section 11: <strong>"Every person is competent to contract who is of the age of majority, who is of sound mind, and is not disqualified from contracting by any law to which he is subject."</strong></div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>Minors</h5>
+          <ul>
+            <li>Age of majority = 18 years</li>
+            <li>Contract with minor = <strong>void ab initio</strong></li>
+            <li>No ratification on attaining majority</li>
+            <li>Rule of estoppel does NOT apply to a minor</li>
+            <li>Beneficial contracts (necessaries) ARE valid</li>
+            <li>Minor can be a beneficiary, not a promisor</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Persons of Unsound Mind (Sec 12)</h5>
+          <ul>
+            <li>Contract = void</li>
+            <li>Lucid intervals: can contract during sane periods</li>
+            <li>Person usually of unsound mind: contract void</li>
+            <li>Person usually of sound mind but occasionally unsound: must prove insanity at time of contract</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Disqualified by Law</h5>
+          <ul>
+            <li>Alien enemies — contracts void during war</li>
+            <li>Convicts — cannot contract during sentence</li>
+            <li>Insolvents — restricted; receiver handles property</li>
+            <li>Foreign sovereigns — can sue but limited liability</li>
+          </ul>
+        </div>
+      </div>
+      <div class="chips">
+        <span class="chip red">Mohori Bibee v. Dharmodas Ghose (1903) — Minor's contract void</span>
+        <span class="chip gold">Roberts v. Gray — Beneficial contracts valid</span>
+        <span class="chip blue">Inder Singh v. Parmeshwardhari Singh — Lucid intervals</span>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Consideration — Section 2(d)</div>
+      <div class="defn">When at the desire of the promisor, the promisee or any other person <strong>has done or abstained from doing, or does or abstains from doing, or promises to do or to abstain from doing something</strong>, such act or abstinence or promise is called <strong>consideration</strong>.</div>
+      <h4>Rules of Consideration</h4>
+      <ol class="points">
+        <li>Must move at the desire of the promisor (not a stranger)</li>
+        <li>May move from the promisee OR any other person (third party)</li>
+        <li>May be past, present, or future</li>
+        <li>Need not be adequate but must be real (not illusory)</li>
+        <li>Must be lawful</li>
+        <li>An agreement without consideration is void <span class="section-num">(Sec 25)</span></li>
+      </ol>
+      <h4>Exceptions — Agreement Without Consideration is Valid</h4>
+      <ol class="points">
+        <li>Natural love and affection between near relatives in writing and registered</li>
+        <li>Promise to compensate past voluntary service</li>
+        <li>Promise to pay a time-barred debt in writing</li>
+        <li>Completed gifts — no consideration needed</li>
+        <li>Contract of agency</li>
+      </ol>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 5 -->
+<div class="unit" id="consent">
+  <div class="unit-header">
+    <span class="unit-num">05</span>
+    <span class="unit-title">Free Consent — Sections 14–22</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Free Consent Defined</div>
+      <div class="defn">Section 14: Consent is said to be free when it is not caused by (1) Coercion, (2) Undue Influence, (3) Fraud, (4) Misrepresentation, or (5) Mistake.</div>
+    </div>
+    <div class="topic">
+      <div class="topic-title">The Five Vitiating Factors</div>
+      <table class="compare">
+        <tr>
+          <th>Factor</th>
+          <th>Definition / Section</th>
+          <th>Effect on Contract</th>
+          <th>Nature</th>
+        </tr>
+        <tr>
+          <td><strong>Coercion</strong> (Sec 15)</td>
+          <td>Committing or threatening to commit an act forbidden by IPC, or unlawfully detaining property, to cause a person to enter into agreement</td>
+          <td>Voidable at aggrieved party's option</td>
+          <td>Physical force; criminal liability</td>
+        </tr>
+        <tr>
+          <td><strong>Undue Influence</strong> (Sec 16)</td>
+          <td>One party dominates will of another due to real or apparent authority, fiduciary relation, or affected mental capacity</td>
+          <td>Voidable; burden of proof on dominant party</td>
+          <td>Moral/mental pressure; no criminal liability</td>
+        </tr>
+        <tr>
+          <td><strong>Fraud</strong> (Sec 17)</td>
+          <td>Intentional false statement, active concealment, promise without intent to perform, or any act to deceive</td>
+          <td>Voidable + damages claimable</td>
+          <td>Deliberate/willful deception</td>
+        </tr>
+        <tr>
+          <td><strong>Misrepresentation</strong> (Sec 18)</td>
+          <td>Innocent false assertion, breach of duty causing misleading, or causing a mistake as to substance</td>
+          <td>Voidable (rescission only, no damages)</td>
+          <td>Innocent; no intent to deceive</td>
+        </tr>
+        <tr>
+          <td><strong>Mistake</strong> (Secs 20–22)</td>
+          <td>Bilateral mistake (Sec 20) = void. Mistake of law (Sec 21) = valid. Unilateral mistake (Sec 22) = generally valid</td>
+          <td>Bilateral mistake = Void; others = voidable/valid</td>
+          <td>Error of fact or law</td>
+        </tr>
+      </table>
+      <h4>Can Silence be Fraud?</h4>
+      <ul class="points">
+        <li>As a general rule, silence is NOT fraud</li>
+        <li>Silence IS fraud if: (a) fiduciary relationship exists (b) insurance contracts (c) share allotment contracts (d) family settlement contracts</li>
+        <li>Also when "silence is in itself equivalent to speech"</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 6 -->
+<div class="unit" id="void">
+  <div class="unit-header">
+    <span class="unit-num">06</span>
+    <span class="unit-title">Void Agreements &amp; Contingent Contracts</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Void Agreements — Complete List under ICA 1872</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Explain void agreements under ICA 1872 (10M)</span></div>
+        <div class="ea-body">
+          <p>A void agreement is one that is not enforceable by law from the beginning — Section 2(g). The following agreements are declared void under the Indian Contract Act, 1872:</p>
+          <ol class="points">
+            <li><strong>Bilateral Mistake of Fact (Sec 20):</strong> When both parties are under a mistake about a matter of fact essential to the agreement, the agreement is void. <em>Example: A agrees to buy B's horse, but the horse was dead at the time of contract without either party knowing. Void.</em></li>
+            <li><strong>Unlawful Consideration or Object (Sec 23 &amp; 24):</strong> If the consideration or object is illegal, immoral, or against public policy, the agreement is void. <em>Example: A hires B to commit a crime. Void.</em></li>
+            <li><strong>Agreement Without Consideration (Sec 25):</strong> An agreement made without any consideration is void (subject to exceptions like love and affection, time-barred debt, etc.).</li>
+            <li><strong>Agreement in Restraint of Trade (Sec 27):</strong> Any agreement that restrains a person from carrying on a lawful profession, trade, or business is void. <em>Exception: Sale of goodwill — seller may agree not to compete within reasonable limits.</em></li>
+            <li><strong>Agreement in Restraint of Legal Proceedings (Sec 28):</strong> An agreement to restrict any party from enforcing their rights through legal proceedings is void.</li>
+            <li><strong>Uncertain Agreements (Sec 29):</strong> An agreement whose terms are vague, ambiguous, or uncertain is void. <em>Example: "A will buy B's car at a reasonable price." — uncertain, void.</em></li>
+            <li><strong>Wagering Agreements (Sec 30):</strong> A wager is an agreement where two parties bet on an uncertain event. Wagering agreements are void and collateral transactions (e.g. agent's commission to execute wager) are also void.</li>
+            <li><strong>Contingent on Impossible Event (Sec 36):</strong> An agreement contingent upon the happening of an impossible event is void.</li>
+            <li><strong>Agreement to Do Impossible Acts (Sec 56):</strong> An agreement to do an act impossible in itself (physical or legal impossibility) is void. This includes supervening impossibility — where performance was possible at formation but later becomes impossible.</li>
+          </ol>
+          <p><em>Conclusion: The law renders such agreements void to protect public interest, ensure fairness, and maintain the sanctity of contracts.</em></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Contingent Contracts — Section 31</div>
+      <div class="defn">A contingent contract is a contract <strong>to do or not do something, if an event collateral to such contract does or does not happen</strong>. The event must be uncertain and not depend on promisor's will. (Sec 31)</div>
+      <p>Examples: Insurance contracts, indemnity contracts, guarantee contracts.</p>
+      <h4>Rules (Sections 32–36)</h4>
+      <ul class="points">
+        <li>If event must <em>happen</em>: cannot be enforced till event happens; if event becomes impossible → void</li>
+        <li>If event must <em>not happen</em>: enforceable when that event becomes impossible</li>
+        <li>If contingent on time-bound event: void if event doesn't happen within that time</li>
+        <li>Contingent on impossible event: void from the start</li>
+      </ul>
+      <h4>Wager vs Contingent Contract</h4>
+      <table class="compare">
+        <tr><th>Wager</th><th>Contingent Contract</th></tr>
+        <tr><td>Parties only interested in win/lose</td><td>Parties have real interest in the event</td></tr>
+        <tr><td>One wins, other loses necessarily</td><td>Win/lose not essential feature</td></tr>
+        <tr><td>Void by law</td><td>Valid contract</td></tr>
+        <tr><td>Both make mutual promises</td><td>Only one may make a promise</td></tr>
+        <tr><td>Agreement is essentially contingent</td><td>Contract is NOT essentially a wager</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 7 -->
+<div class="unit" id="performance">
+  <div class="unit-header">
+    <span class="unit-num">07</span>
+    <span class="unit-title">Performance &amp; Discharge of Contracts</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Performance of Contract</div>
+      <p>Performance means both the promisor and promisee fulfil their respective obligations as per the terms of the contract.</p>
+      <h4>Types of Performance</h4>
+      <ul class="points">
+        <li><strong>Actual Performance:</strong> Promisor fulfils obligation as agreed. Discharges the contract. Can be substantial or partial.</li>
+        <li><strong>Attempted Performance (Tender):</strong> Promisor offers to perform but promisee refuses. Promisor is discharged from liability and can sue for breach.</li>
+      </ul>
+      <h4>Who Must Perform?</h4>
+      <ul class="points">
+        <li>Promisor personally (for personal service contracts)</li>
+        <li>Agent (if personal performance not required)</li>
+        <li>Legal representatives (on death of promisor)</li>
+        <li>Third party (if promisee accepts)</li>
+        <li>Joint promisors — any one or more can be compelled for the whole (Sec 43)</li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Discharge of Contract — All Modes</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Explain the modes of discharge of a contract (10M)</span></div>
+        <div class="ea-body">
+          <p>Discharge of a contract implies the termination of contractual obligations between the parties. There are several modes of discharge:</p>
+          <ol class="points">
+            <li><strong>Discharge by Performance:</strong> The most natural mode. When both parties completely perform their obligations, the contract is discharged. <em>Example: A sells goods to B, B pays — contract discharged.</em></li>
+            <li><strong>Discharge by Agreement / Consent:</strong>
+              <ul style="padding-left:20px; margin-top:6px">
+                <li><em>Novation:</em> Substitution of new contract for old</li>
+                <li><em>Rescission:</em> Cancellation by mutual consent</li>
+                <li><em>Alteration:</em> One or more terms changed with both parties' consent</li>
+                <li><em>Remission:</em> Promisee accepts less than due</li>
+                <li><em>Waiver:</em> Abandonment of rights by the promisee</li>
+              </ul>
+            </li>
+            <li><strong>Discharge by Breach of Contract:</strong>
+              <ul style="padding-left:20px; margin-top:6px">
+                <li><em>Actual Breach:</em> Party refuses to perform on due date</li>
+                <li><em>Anticipatory Breach:</em> Party declares before due date that they won't perform</li>
+              </ul>
+              Remedies for breach: Rescission, Damages, Quantum Meruit, Specific Performance, Injunction.
+            </li>
+            <li><strong>Discharge by Operation of Law:</strong>
+              <ul style="padding-left:20px; margin-top:6px">
+                <li>Death of promisor (for personal contracts)</li>
+                <li>Insolvency</li>
+                <li>Merger — lesser right merges with greater</li>
+                <li>Lapse of time (Limitation Act)</li>
+              </ul>
+            </li>
+            <li><strong>Discharge by Impossibility of Performance (Sec 56):</strong>
+              <ul style="padding-left:20px; margin-top:6px">
+                <li>Initial impossibility — agreement void from start</li>
+                <li>Supervening impossibility — subsequent impossibility discharges the contract</li>
+                <li>Grounds: Destruction of subject matter; change of law; death/incapacity; outbreak of war; non-existence of a particular state of things</li>
+              </ul>
+            </li>
+          </ol>
+          <p><em>The doctrine of supervening impossibility (also called frustration) is covered in Sec 56. When performance becomes impossible after formation — e.g. a hall booked for a concert burns down — the contract is automatically discharged.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 8 -->
+<div class="unit" id="indemnity">
+  <div class="unit-header">
+    <span class="unit-num">08</span>
+    <span class="unit-title">Contract of Indemnity — Sections 124–125</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Definition</div>
+      <div class="defn">Section 124: A contract by which one party <strong>promises to save the other from loss caused to him by the conduct of the promisor himself or by the conduct of any other person</strong> is called a contract of indemnity.</div>
+      <p>The person who promises to make good the loss = <span class="highlight">Indemnifier (Promisor)</span><br>
+      The person whose loss is to be made good = <span class="highlight">Indemnity Holder / Indemnified (Promisee)</span></p>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Define indemnity. Explain essentials and rights (10M)</span></div>
+        <div class="ea-body">
+          <p><strong>Definition:</strong> As per Section 124, a contract of indemnity is one where one party (indemnifier) promises to protect another party (indemnity holder) from loss caused either by the indemnifier's own conduct or by the conduct of any third person.</p>
+          <p><em>Example:</em> A contracts to indemnify B against proceedings by C regarding a debt of Rs. 2,000. A is the indemnifier, B is the indemnity holder. This is a contingent contract — the contingency being the occurrence of the loss.</p>
+          <p><strong>Essentials of a Contract of Indemnity:</strong></p>
+          <ol class="points">
+            <li>Must contain all essentials of a valid contract (offer, acceptance, capacity, consideration, free consent, lawful object)</li>
+            <li>Must involve a promise to save the other from loss</li>
+            <li>Loss may be caused by the promisor's own conduct OR by a third party's conduct</li>
+            <li>Liability of indemnifier arises only on occurrence of the contingency — i.e., when the loss actually occurs</li>
+            <li>Even incidental losses from fire, accident, or natural calamity can be covered under indemnity contracts</li>
+            <li>An indemnity given under coercion or with an illegal object cannot be enforced</li>
+          </ol>
+          <p><strong>Rights of the Indemnity Holder (Section 125):</strong></p>
+          <p>The indemnity holder (promisee) is entitled to recover from the indemnifier:</p>
+          <ol class="points">
+            <li><strong>All Damages</strong> — Any damages which the indemnity holder is compelled to pay in any suit to which the promise of indemnity applies</li>
+            <li><strong>All Costs</strong> — All costs reasonably incurred in bringing or defending any such suit, provided the indemnity holder acted prudently or with authority of the indemnifier</li>
+            <li><strong>Compromise Money</strong> — All sums paid under the terms of any compromise of such suit, provided: (a) the compromise was not contrary to the indemnifier's orders, and (b) it was prudent or authorized by the indemnifier</li>
+          </ol>
+          <p><em>The liability of the indemnifier commences as soon as the liability of the indemnity holder to pay becomes clear and certain, even if no payment has yet been made.</em></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 9 -->
+<div class="unit" id="guarantee">
+  <div class="unit-header">
+    <span class="unit-num">09</span>
+    <span class="unit-title">Contract of Guarantee — Sections 126–147</span>
+    <span class="unit-marks">10 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Definition &amp; Parties</div>
+      <div class="defn">Section 126: A contract of guarantee is a contract <strong>to perform the promise or discharge the liability of a third person in case of his default</strong>.</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>Three Parties</h5>
+          <ul>
+            <li><strong>Surety (Guarantor):</strong> Person who gives the guarantee</li>
+            <li><strong>Principal Debtor:</strong> Person in respect of whose default guarantee is given</li>
+            <li><strong>Creditor:</strong> Person to whom guarantee is given</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Three Contracts</h5>
+          <ul>
+            <li>Between Principal Debtor &amp; Creditor</li>
+            <li>Between Creditor &amp; Surety</li>
+            <li>Between Surety &amp; Principal Debtor (surety to stand guarantee at debtor's request; debtor impliedly promises to indemnify surety)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Explain contract of guarantee, rights of surety and discharge (10M)</span></div>
+        <div class="ea-body">
+          <p><strong>Definition:</strong> A contract of guarantee is entered into with the object of enabling a person to get a loan, goods on credit, or employment. The essence is that there must be an existing or future liability enforceable at law.</p>
+          <p><em>Example: A gives a loan to B, and C promises A that if B doesn't repay, C will. Here B = Principal Debtor, A = Creditor, C = Surety. C must have stood surety at B's request — otherwise it would merely be a contract of indemnity.</em></p>
+          <p><strong>Nature of Surety's Liability (Section 128):</strong> The liability of the surety is <strong>co-extensive</strong> with that of the principal debtor unless otherwise provided. This means:</p>
+          <ul class="points">
+            <li>Surety's liability is secondary/contingent — arises on default of P.D.</li>
+            <li>Creditor may sue surety without first suing P.D. (if no contrary condition)</li>
+            <li>Surety is liable not just for principal but also interest and charges</li>
+          </ul>
+          <p><strong>Rights of Surety:</strong></p>
+          <ol class="points">
+            <li><em>Against Creditor:</em> (a) Right to benefit of creditor's securities (Sec 141) — if creditor holds securities, surety on payment gets those securities; (b) Right to set-off</li>
+            <li><em>Against Principal Debtor:</em> (a) Right of subrogation (Sec 140) — on paying the debt, surety steps into creditor's shoes; (b) Right to indemnity (Sec 145) — implied promise by P.D. to indemnify surety</li>
+            <li><em>Against Co-sureties:</em> Right to contribution among co-sureties for the same debt</li>
+          </ol>
+          <p><strong>Discharge of Surety (Ways surety is released):</strong></p>
+          <ol class="points">
+            <li>Notice of revocation (Sec 130) — for continuing guarantee</li>
+            <li>Death of surety (Sec 131)</li>
+            <li>Variation in terms of contract without surety's consent (Sec 133)</li>
+            <li>Release or discharge of principal debtor (Sec 134)</li>
+            <li>Arrangement by creditor with P.D. without surety's consent (Sec 135–138)</li>
+            <li>Creditor's act/omission impairing surety's eventual remedy (Sec 139)</li>
+            <li>Loss of security by creditor (Sec 141)</li>
+            <li>Guarantee obtained by misrepresentation or concealment (Sec 142–143)</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Indemnity vs Guarantee — Key Differences</div>
+      <table class="compare">
+        <tr><th>Point</th><th>Contract of Indemnity</th><th>Contract of Guarantee</th></tr>
+        <tr><td>Parties</td><td>2 (Indemnifier &amp; Indemnified)</td><td>3 (Surety, P.D., Creditor)</td></tr>
+        <tr><td>Contracts</td><td>1</td><td>3</td></tr>
+        <tr><td>Object</td><td>Reimburse loss</td><td>Security for a debt/conduct</td></tr>
+        <tr><td>Nature of Liability</td><td>Primary (indemnifier)</td><td>Secondary (surety)</td></tr>
+        <tr><td>Request of Debtor</td><td>Not necessary</td><td>Essential — surety acts at P.D.'s request</td></tr>
+        <tr><td>Existing Debt</td><td>No existing debt/duty required</td><td>For an existing or future debt</td></tr>
+        <tr><td>Right to Sue</td><td>No privity of contract with third party</td><td>Surety can sue P.D. after paying</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 10 -->
+<div class="unit" id="agency">
+  <div class="unit-header">
+    <span class="unit-num">10</span>
+    <span class="unit-title">Law of Contract of Agency — Sections 182–238 (20 Marks)</span>
+    <span class="unit-marks">20 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Definition &amp; Scope</div>
+      <div class="defn">Section 182: An <strong>agent</strong> is a person employed to do any act for another or to represent another in dealings with third persons. The person for whom such act is done is called the <strong>principal</strong>. The relationship is called <strong>agency</strong>.</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Define agency. Explain its scope in business transactions. Discuss types of agents. (20M)</span></div>
+        <div class="ea-body">
+          <p><strong>Introduction:</strong> The law of agency is a fundamental feature of modern business. Businesses and individuals routinely enter into contracts through agents — sales agents, brokers, attorneys, company directors. Agency law defines when and how one person can bind another in contract.</p>
+          <p><strong>Definition:</strong> Section 182 defines an agent as a person employed to do any act for another (principal) or to represent the principal in dealings with third persons. The contract creating this relation is called the contract of agency.</p>
+          <p><strong>General Rules of Agency:</strong></p>
+          <ul class="points">
+            <li>"He who acts through another acts himself" — <em>Qui facit per alium, facit per se.</em> The principal is bound by the agent's acts.</li>
+            <li>Any person competent to contract can appoint an agent</li>
+            <li>The agent need not be competent to contract (e.g. a minor can be an agent) but is not personally liable</li>
+            <li>Personal service contracts cannot be delegated to an agent</li>
+            <li>The principal is legally bound by all obligations arising from the agent's acts within authority</li>
+          </ul>
+          <p><strong>Types of Agents (Classification by Authority):</strong></p>
+          <ol class="points">
+            <li><strong>Universal Agent:</strong> Has unlimited authority to act on behalf of the principal — can do any act the principal can lawfully do. Very wide powers.</li>
+            <li><strong>General Agent:</strong> Employed to do all acts connected with a <em>particular business or employment</em>. Example: Manager of a firm. Third parties can assume the agent has power to do all usual acts for that business. Can bind principal for anything within the ordinary scope of that business.</li>
+            <li><strong>Special (Specific) Agent:</strong> Employed for a <em>specific act or particular transaction</em>. Authority ends when the act is completed. Third parties must enquire about the extent of authority — they cannot assume unlimited powers. If special agent acts outside authority, principal is NOT bound.</li>
+          </ol>
+          <p><strong>Types of Agents (by Nature of Work):</strong></p>
+          <ol class="points">
+            <li><strong>Mercantile Agents:</strong> Authority to buy/sell goods or raise money on security of goods.
+              <ul style="padding-left:20px; margin-top:6px">
+                <li><em>Factor:</em> Mercantile agent entrusted with goods for sale; sells in own name; wide discretion</li>
+                <li><em>Commission Agent:</em> Buys or sells in own name; receives commission; may or may not hold possession</li>
+                <li><em>Del Credere Agent:</em> Guarantees to principal that buyer will pay; earns extra commission; position of both agent and surety</li>
+                <li><em>Broker:</em> Brings parties together; doesn't hold possession; earns brokerage; contracts in principal's name</li>
+              </ul>
+            </li>
+            <li><strong>Non-Mercantile Agents:</strong> Advocates, attorneys, insurance agents, wife, etc.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Authority of Agents — Actual &amp; Apparent</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Discuss actual and apparent authority of agents (10M)</span></div>
+        <div class="ea-body">
+          <p><strong>Actual Authority (Sections 186 &amp; 226):</strong> An agent can do all acts assigned to him expressly or impliedly, and thereby bind the principal to third parties.</p>
+          <ul class="points">
+            <li><strong>Express Authority:</strong> Given by words spoken or written — specific instructions. Example: "You are authorized to sell my car for Rs. 5 lakhs."</li>
+            <li><strong>Implied Authority:</strong> Inferred from circumstances of the case or from the ordinary course of dealings. Example: A manager of a shop has implied authority to hire staff.</li>
+          </ul>
+          <p><strong>Apparent / Ostensible Authority:</strong> Authority which a principal has, by words or conduct, <em>represented</em> to third parties as having conferred on the agent — even if in reality it was not given or was curtailed.</p>
+          <ul class="points">
+            <li>Exists when the principal has represented (by conduct, position, or course of dealing) that the agent has authority</li>
+            <li>Protects third parties who act genuinely on such representations</li>
+            <li>Even if an act is beyond actual authority, the principal is bound if it is within apparent authority and the third party acted in good faith</li>
+            <li>Curtailment of apparent authority is ineffective against third parties unless they have notice of it</li>
+          </ul>
+          <p><em>Example: A employs B as manager of his factory for 5 years. A then secretly restricts B's authority to purchase machinery but doesn't inform suppliers. B purchases machinery from C. A is bound — C could rely on B's apparent authority as factory manager.</em></p>
+          <p><strong>Authority in Emergency:</strong> An agent has authority to do all acts necessary to protect the principal from loss in emergencies, as a person of ordinary prudence would do. Example: An agent for sale may have goods repaired if necessary; a consignee may sell perishables if they cannot be transported without spoiling.</p>
+          <p><strong>Delegation (Delegatus Non Potest Delegare):</strong> An agent generally cannot delegate his powers. He must perform personally. <strong>Exceptions:</strong> (1) Principal expressly permits; (2) Custom of trade allows; (3) Emergencies; (4) Nature of agency requires it; (5) Purely clerical work.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Rights &amp; Duties of Agent and Principal</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>Rights of Agent</h5>
+          <ul>
+            <li>Right to receive remuneration (Secs 219–220)</li>
+            <li>Right of retainer — retain money due to him from principal's funds</li>
+            <li>Right of lien — hold principal's goods/property till dues are paid</li>
+            <li>Right to indemnity against consequences of lawful acts</li>
+            <li>Right to indemnity for acts done in good faith</li>
+            <li>Right to compensation for injury due to principal's negligence</li>
+            <li>Right to stop goods in transit on principal's insolvency</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Duties of Agent</h5>
+          <ul>
+            <li>Follow principal's directions/customs</li>
+            <li>Work with reasonable skill and diligence</li>
+            <li>Render accounts on demand</li>
+            <li>Communicate in cases of difficulty</li>
+            <li>Not to deal on own account</li>
+            <li>Not to make secret profit</li>
+            <li>Not to delegate authority (without permission)</li>
+            <li>Act in good faith — fiduciary duty</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Termination of Agency</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>By Acts of Parties</h5>
+          <ul>
+            <li>By agreement between parties</li>
+            <li>Revocation by the principal</li>
+            <li>Renunciation by the agent</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>By Operation of Law</h5>
+          <ul>
+            <li>Completion of business of agency</li>
+            <li>Expiry of time period</li>
+            <li>Death of principal or agent</li>
+            <li>Insanity of principal or agent</li>
+            <li>Insolvency of principal</li>
+            <li>Destruction of subject matter</li>
+            <li>Dissolution of company</li>
+            <li>Principal/agent becomes alien enemy (war)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="recall-box">
+        <div class="rb-title">⚡ Important: Agent vs Servant</div>
+        A <strong>servant</strong> acts under direct control, follows orders, cannot bind master to third parties. An <strong>agent</strong> has discretion, acts within authority, and CAN create contractual relations between principal and third parties.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 11 -->
+<div class="unit" id="partnership">
+  <div class="unit-header">
+    <span class="unit-num">11</span>
+    <span class="unit-title">Law of Partnership — Partnership Act 1932 (15 Marks)</span>
+    <span class="unit-marks">15 Marks</span>
+  </div>
+  <div class="unit-body">
+    <div class="topic">
+      <div class="topic-title">Definition &amp; Essential Elements</div>
+      <div class="defn">Section 4, Partnership Act 1932: <strong>"Partnership is the relation between persons who have agreed to share the profit of a business carried on by all or any of them acting for all."</strong></div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Define partnership. Explain essential elements (10M)</span></div>
+        <div class="ea-body">
+          <p><strong>Essential Elements of Partnership:</strong></p>
+          <ol class="points">
+            <li><strong>Contract:</strong> Partnership arises from a contract (express or implied), not from status. It is governed by the Indian Contract Act 1872 as well as the Partnership Act 1932.</li>
+            <li><strong>Association of Two or More Persons:</strong> Minimum 2 persons required. (Maximum is now unrestricted for most partnerships, though banking firms are limited to 10.)</li>
+            <li><strong>Carrying on of Business:</strong> There must be a business being carried on. A single isolated transaction is not a partnership.</li>
+            <li><strong>Sharing of Profits:</strong> Partners must agree to share profits (and impliedly losses). Sharing of profits is strong evidence of partnership but not conclusive.</li>
+            <li><strong>Mutual Agency:</strong> This is the MOST IMPORTANT test. Every partner is both a principal and an agent of the firm — can bind the firm and other partners through his acts done in the ordinary course of business.</li>
+          </ol>
+          <p><strong>Types of Partners:</strong></p>
+          <ol class="points">
+            <li><strong>Active/Actual Partner:</strong> Actively participates in management</li>
+            <li><strong>Sleeping/Dormant Partner:</strong> Invests capital but doesn't participate in daily operations; shares profits/losses</li>
+            <li><strong>Partners in Profit Only:</strong> Shares profits but not losses</li>
+            <li><strong>Sub-Partner:</strong> Arrangement where a partner shares their own profit with an outsider — outsider has no rights against the firm</li>
+            <li><strong>Partner by Estoppel (Holding Out Partner):</strong> Person who represents themselves as a partner (without being one) is liable to third parties who act on that representation</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Rights &amp; Duties of Partners</div>
+      <div class="cheat-grid">
+        <div class="cheat-card">
+          <h5>Rights of Partners</h5>
+          <ul>
+            <li>Right to take part in conduct of business</li>
+            <li>Right to be consulted</li>
+            <li>Right of access to books</li>
+            <li>Right to share profits</li>
+            <li>Right to interest on capital</li>
+            <li>Right to interest on advances</li>
+            <li>Right to indemnity</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Absolute Duties (Sec 9-10)</h5>
+          <ul>
+            <li>Carry on business to greatest common advantage</li>
+            <li>Be just and faithful</li>
+            <li>Render true accounts</li>
+            <li>Provide full information</li>
+            <li>Indemnify for loss caused by fraud</li>
+            <li>Be jointly and severally liable (Sec 25)</li>
+            <li>Not assign his interest (Sec 29)</li>
+          </ul>
+        </div>
+        <div class="cheat-card">
+          <h5>Qualified Duties</h5>
+          <ul>
+            <li>Attend diligently to duties</li>
+            <li>Work without remuneration (unless agreed)</li>
+            <li>Contribute to losses</li>
+            <li>Indemnify for willful neglect</li>
+            <li>Use firm property for firm only</li>
+            <li>Account for personal profits derived</li>
+            <li>Not compete with firm's business</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Registration &amp; Dissolution</div>
+      <p>Registration is <strong>not compulsory</strong> but an unregistered firm cannot sue third parties or its partners in court.</p>
+      <h4>Dissolution of Firm</h4>
+      <ul class="points">
+        <li>By agreement</li>
+        <li>By notice (for partnership at will)</li>
+        <li>On happening of contingencies (completion of term, venture, death, insolvency)</li>
+        <li>Compulsory dissolution (all partners become insolvent)</li>
+        <li>Dissolution by court order (misconduct, persistent breach, deadlock)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ UNIT 12 -->
+<div class="unit" id="company">
+  <div class="unit-header">
+    <span class="unit-num">12</span>
+    <span class="unit-title">Company Law — Companies Act 2013 (20 Marks)</span>
+    <span class="unit-marks">20 Marks</span>
+  </div>
+  <div class="unit-body">
+
+    <div class="topic">
+      <div class="topic-title">What is a Company? Characteristics</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Define company. Explain its characteristics. (10M)</span></div>
+        <div class="ea-body">
+          <p>A <strong>company</strong> is an association of persons registered under the Companies Act for a common object, with each member's liability limited. Upon incorporation, a company acquires the status of a <strong>distinct legal entity</strong> separate from its members.</p>
+          <p><strong>Landmark Case — Salomon v. A. Salomon &amp; Co. Ltd (1897):</strong> The House of Lords established the principle of <em>separate legal personality</em>. Mr. Salomon incorporated his shoe business and became the company's main shareholder and creditor. When the company became insolvent, the court held it was a distinct legal entity, and Salomon's personal creditor claims were valid against the company. This case established that even a one-man company is separate from its owner.</p>
+          <p><strong>Characteristics of a Company:</strong></p>
+          <ol class="points">
+            <li><strong>Separate Legal Entity:</strong> A company is a legal person distinct from its members. It can own property, enter contracts, sue and be sued in its own name. Members are not the owners of company's property.</li>
+            <li><strong>Limited Liability:</strong> In a company limited by shares, members are liable only to the extent of unpaid amount on their shares. Personal assets of shareholders are protected from company debts.</li>
+            <li><strong>Perpetual Succession:</strong> A company has continuous existence. The death, insolvency, or retirement of members does not affect its existence. "Members may come and go but the company goes on forever."</li>
+            <li><strong>Common Seal:</strong> A company has a common seal which is its official signature. Any document bearing the common seal is binding on the company.</li>
+            <li><strong>Transferability of Shares:</strong> Shares of a public company are freely transferable. This enables mobility of investment capital.</li>
+            <li><strong>Separate Property:</strong> Company property is distinct from members' property. A member cannot claim company property as his own.</li>
+            <li><strong>Capacity to Sue and Be Sued:</strong> A company is a juristic person and can take legal action or be taken against in its own name.</li>
+            <li><strong>Corporate Identity Number (CIN):</strong> Every company is allotted a CIN at the time of incorporation.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Classification of Companies</div>
+      <h4>On Basis of Incorporation</h4>
+      <ul class="points">
+        <li><strong>Chartered Company:</strong> Incorporated by Royal Charter (historical; e.g. East India Company)</li>
+        <li><strong>Statutory Company:</strong> Incorporated by special Act of Parliament — e.g. RBI, LIC, SBI. No MOA &amp; AOA; governed by its own Act.</li>
+        <li><strong>Registered Company:</strong> Incorporated under Companies Act 2013 with Registrar of Companies (RoC). Most common type.</li>
+      </ul>
+      <h4>On Basis of Liability</h4>
+      <ul class="points">
+        <li><strong>Company Limited by Shares:</strong> Member liable only for unpaid amount on shares held</li>
+        <li><strong>Company Limited by Guarantee:</strong> Each member promises to contribute a fixed sum in case of winding up</li>
+        <li><strong>Unlimited Company:</strong> No limit on member liability; personal property of members can be used</li>
+      </ul>
+      <h4>On Basis of Number of Members</h4>
+      <table class="compare">
+        <tr><th>Feature</th><th>Public Company</th><th>Private Company</th><th>One Person Company (OPC)</th></tr>
+        <tr><td>Min Members</td><td>7</td><td>2</td><td>1</td></tr>
+        <tr><td>Max Members</td><td>No limit</td><td>200</td><td>1</td></tr>
+        <tr><td>Min Directors</td><td>3</td><td>2</td><td>1</td></tr>
+        <tr><td>Independent Directors</td><td>1/3 of board</td><td>Not required</td><td>Not required</td></tr>
+        <tr><td>Issue of Prospectus</td><td>Yes (mandatory for public)</td><td>No</td><td>No</td></tr>
+        <tr><td>Transfer of Shares</td><td>Freely transferable</td><td>Restricted by AOA</td><td>N/A</td></tr>
+        <tr><td>Invitation to Public</td><td>Yes</td><td>Prohibited</td><td>Prohibited</td></tr>
+        <tr><td>Name</td><td>"Limited" or "Ltd"</td><td>"Private Limited" or "Pvt Ltd"</td><td>"(OPC) Private Limited"</td></tr>
+        <tr><td>Quorum (AGM)</td><td>5/15/30 (depending on size)</td><td>2</td><td>No AGM required</td></tr>
+        <tr><td>Managerial Remuneration</td><td>Max 11% of net profits or ₹30L</td><td>No limit</td><td>No limit</td></tr>
+      </table>
+      <h4>Other Classifications</h4>
+      <ul class="points">
+        <li><strong>Holding &amp; Subsidiary:</strong> Holding company controls subsidiary; subsidiary is controlled</li>
+        <li><strong>Associate Company:</strong> Significant influence but not subsidiary (e.g. Joint Ventures)</li>
+        <li><strong>Government Company:</strong> ≥51% paid-up capital held by Central/State Govt</li>
+        <li><strong>Small Company:</strong> Paid-up capital ≤ ₹50 lakhs or ≤ ₹4 crores; Turnover ≤ ₹2 crores or ≤ ₹20 crores</li>
+        <li><strong>Dormant Company:</strong> Inactive company with no significant accounting transactions</li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Stages in Formation &amp; Incorporation</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Describe the process of forming and incorporating a company (10M)</span></div>
+        <div class="ea-body">
+          <p>The formation of a company under the Companies Act 2013 involves the following stages:</p>
+          <ol class="points">
+            <li><strong>Application for Availability of Name:</strong> Promoters submit an application to the Registrar of Companies (RoC) in the prescribed form. The proposed name must: (a) not be identical or closely resembling an existing company's name; (b) not constitute an offence; (c) not be undesirable. If approved, the name is <em>reserved for 60 days</em> from date of application.</li>
+            <li><strong>Preparation of MOA &amp; AOA:</strong> The Memorandum of Association (MOA) and Articles of Association (AOA) must be drafted. MOA contains the constitution and objects; AOA contains internal management rules.</li>
+            <li><strong>Filing of Documents with RoC:</strong> The following must be filed electronically with the RoC:
+              <ul style="padding-left:20px; margin-top:6px">
+                <li>Application for incorporation</li>
+                <li>Duly signed MOA and AOA</li>
+                <li>Names, addresses, and occupation of subscribers</li>
+                <li>Declaration by professional (Advocate/CA/CS/Cost Accountant)</li>
+                <li>Affidavit from subscribers to the Memorandum</li>
+                <li>Verification of registered office address</li>
+                <li>Particulars of first directors with their consent to act as directors</li>
+                <li>Power of Attorney (if required)</li>
+              </ul>
+            </li>
+            <li><strong>Certificate of Incorporation:</strong> The RoC, if satisfied, enters the company in the Register of Companies and issues a <strong>Certificate of Incorporation</strong>. From this date:
+              <ul style="padding-left:20px; margin-top:6px">
+                <li>Subscribers become members</li>
+                <li>The company comes into existence as a <em>body corporate</em></li>
+                <li>Perpetual succession begins</li>
+                <li>Company can acquire, hold, and dispose of property</li>
+                <li>Company can enter into contracts and sue/be sued</li>
+                <li>A <strong>Corporate Identity Number (CIN)</strong> is allotted</li>
+                <li>The Certificate of Incorporation is <em>conclusive evidence</em> of incorporation</li>
+              </ul>
+            </li>
+            <li><strong>Certificate of Commencement of Business</strong> (for Public Companies): A public company must obtain this certificate before starting business or exercising borrowing powers.</li>
+          </ol>
+          <p>Note: Furnishing false information at incorporation is a punishable offence under the Companies Act 2013.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Memorandum of Association (MOA)</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">What is MOA? Explain its significance and contents. (10M)</span></div>
+        <div class="ea-body">
+          <p>The <strong>Memorandum of Association (MOA)</strong> is the charter or the constitution of a company. It defines the relationship between the company and the outside world. It is the supreme document of the company — every act of the company must be within the limits of the MOA.</p>
+          <p><strong>Significance:</strong></p>
+          <ul class="points">
+            <li>Defines the scope and extent of powers of the company</li>
+            <li>Informs the public (investors, creditors, customers) about the nature of the company's business</li>
+            <li>The doctrine of <em>ultra vires</em> arises from the MOA — any act beyond the MOA is void</li>
+            <li>It is a public document filed with RoC — open to inspection by anyone</li>
+          </ul>
+          <p><strong>Contents / Clauses of MOA:</strong></p>
+          <ol class="points">
+            <li><strong>Name Clause:</strong> Specifies the name of the company. Public company must end with "Limited"; Private with "Private Limited"; OPC with "(OPC) Private Limited". Name must not be identical to any existing company.</li>
+            <li><strong>Registered Office Clause:</strong> Specifies the state where registered office is situated. This determines the jurisdiction of the company and the RoC.</li>
+            <li><strong>Object Clause:</strong> MOST IMPORTANT clause. Specifies the main objects and ancillary objects of the company. The company cannot engage in any activity not specified here — doing so would be <em>ultra vires</em> and void. <em>(Case: Ashbury Railway Carriage &amp; Iron Co. Ltd v. Riche)</em></li>
+            <li><strong>Liability Clause:</strong> States whether members' liability is limited by shares, by guarantee, or unlimited.</li>
+            <li><strong>Capital Clause:</strong> States the authorized share capital of the company — the maximum capital the company can raise — and the number and value of shares.</li>
+            <li><strong>Association Clause:</strong> Declaration by subscribers that they desire to form the company and agree to take up shares subscribed. Must be signed by minimum 7 (public) or 2 (private) subscribers.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Doctrine of Ultra Vires</div>
+      <div class="defn">Ultra Vires means <strong>"beyond powers."</strong> Any act of a company beyond the powers set out in its MOA is <em>ultra vires</em> — void and not legally binding on the company. Origin: <em>Ashbury Railway Carriage &amp; Iron Co. Ltd v. Riche</em></div>
+      <h4>Effects of Ultra Vires</h4>
+      <ul class="points">
+        <li>Void ab initio — not binding on company or any party</li>
+        <li>Members can seek injunction to stop ultra vires transaction</li>
+        <li>Directors personally liable to restore funds used ultra vires</li>
+        <li>Company cannot sue to enforce or be sued for breach of ultra vires contract</li>
+        <li>Cannot be ratified even by all shareholders</li>
+      </ul>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Articles of Association (AOA)</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">What is AOA? Explain its significance and contents. (10M)</span></div>
+        <div class="ea-body">
+          <p>The <strong>Articles of Association (AOA)</strong> are the <em>internal regulations</em> of the company. While the MOA defines the company's relationship with the outside world, the AOA governs the internal management and administration of the company and the relationship among members and between members and the company.</p>
+          <p><strong>Significance of AOA:</strong></p>
+          <ul class="points">
+            <li>Defines rights and duties of members inter se (between themselves)</li>
+            <li>Regulates day-to-day internal affairs: meetings, voting rights, transfer of shares, appointment of directors, winding up, etc.</li>
+            <li>AOA is subject to MOA — any clause in AOA conflicting with MOA is void</li>
+            <li>AOA can be altered by special resolution — unlike MOA which is harder to alter</li>
+            <li>The doctrine of <em>Indoor Management (Turquand Rule)</em> protects third parties dealing with the company in good faith from internal irregularities of AOA</li>
+          </ul>
+          <p><strong>Contents of AOA:</strong></p>
+          <ol class="points">
+            <li>Issue of shares, allotment, and share certificates</li>
+            <li>Transfer and transmission of shares</li>
+            <li>Alteration of share capital</li>
+            <li>Forfeiture of shares</li>
+            <li>Conversion of shares into stock</li>
+            <li>Meetings — notice, quorum, chairman, proxy, voting, resolutions</li>
+            <li>Board of Directors — powers, duties, appointment, removal, remuneration</li>
+            <li>Dividends and reserves</li>
+            <li>Accounts and audit</li>
+            <li>Winding up procedures</li>
+          </ol>
+          <p><strong>Doctrine of Indoor Management (Turquand Rule):</strong> A person dealing with a company in good faith is not required to enquire into internal irregularities. <em>Royal British Bank v. Turquand (1856)</em> — even if a resolution required by AOA was not passed, the company was held liable since the outsider could not verify internal management. This protects third parties from the company's internal lapses. <em>Exceptions: Knowledge of irregularity, suspicious circumstances, forgery.</em></p>
+          <p><strong>Doctrine of Constructive Notice:</strong> MOA and AOA are public documents. Every person is presumed to have read them. If any person enters a transaction inconsistent with MOA/AOA, they cannot acquire rights against the company. This protects the company from outsiders' claims.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Share Capital &amp; Debentures</div>
+      <div class="exam-answer">
+        <div class="ea-header"><span class="ea-label">Full Answer Template</span><span class="ea-q">Explain share capital and debentures under company law (10M)</span></div>
+        <div class="ea-body">
+          <p><strong>Share Capital:</strong> The capital raised by a company through issue of shares. A share is a unit of ownership in the company.</p>
+          <p><strong>Types of Share Capital:</strong></p>
+          <ol class="points">
+            <li><strong>Authorized/Nominal/Registered Capital:</strong> The maximum capital that the company is authorized to raise as stated in the Capital Clause of the MOA. It is the ceiling — company cannot issue shares beyond this without altering MOA.</li>
+            <li><strong>Issued Capital:</strong> That part of authorized capital which has been offered to the public for subscription.</li>
+            <li><strong>Subscribed Capital:</strong> That part of issued capital which has been subscribed (accepted) by the public.</li>
+            <li><strong>Called-up Capital:</strong> Amount of subscribed capital that has been called up (demanded) by the company from shareholders.</li>
+            <li><strong>Paid-up Capital:</strong> Amount of called-up capital actually received/paid by shareholders. This is the actual working capital.</li>
+            <li><strong>Reserve Capital:</strong> A portion of uncalled capital that can only be called up at winding up — requires special resolution.</li>
+          </ol>
+          <p><strong>Types of Shares:</strong></p>
+          <ol class="points">
+            <li><strong>Equity Shares (Ordinary Shares):</strong> Most common. Shareholders bear the risk and reward — variable dividend after preference shareholders are paid. Carry voting rights. Dividend not guaranteed.</li>
+            <li><strong>Preference Shares:</strong> Have preferential right to dividend (at fixed rate) and preferential right in repayment of capital at winding up. Generally no voting rights on ordinary matters. Types: Cumulative/Non-cumulative, Participating/Non-participating, Convertible/Non-convertible, Redeemable/Irredeemable.</li>
+          </ol>
+          <p><strong>Debentures:</strong> A debenture is a debt instrument — a certificate acknowledging that the company has borrowed money from the debenture holder. Key features:</p>
+          <ol class="points">
+            <li>Debenture holders are <em>creditors</em> of the company, not owners</li>
+            <li>They receive fixed rate of interest regardless of profit or loss</li>
+            <li>Interest on debentures is a charge on profits (paid before dividend)</li>
+            <li>Debentures are usually secured against company's assets</li>
+            <li>Debenture holders have no voting rights in company meetings</li>
+            <li>On winding up, debenture holders are paid before shareholders</li>
+            <li>Types: Secured/Unsecured, Redeemable/Irredeemable, Convertible/Non-convertible, Bearer/Registered</li>
+          </ol>
+          <p><strong>Debentures vs Shares:</strong></p>
+          <ul class="points">
+            <li>Shares = ownership; Debentures = debt/loan</li>
+            <li>Shareholders get dividend (variable); Debenture holders get fixed interest</li>
+            <li>Shareholders have voting rights; Debenture holders generally don't</li>
+            <li>Debenture holders get priority over shareholders in winding up</li>
+            <li>Ultra vires: A company cannot issue debentures for purposes not authorized by MOA (Sec of ICA)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="topic">
+      <div class="topic-title">Lifting of Corporate Veil</div>
+      <p>While a company is a separate legal entity, courts can <strong>"lift the corporate veil"</strong> to look behind the company and hold the real persons (shareholders/directors) personally liable when the corporate structure is used for:</p>
+      <ul class="points">
+        <li>Fraudulent or illegal purposes</li>
+        <li>Tax evasion</li>
+        <li>Avoiding legal responsibilities</li>
+        <li>Enemy character during war</li>
+        <li>Holding company abusing subsidiary relationship</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- FINAL CHEATSHEET -->
+<div class="unit">
+  <div class="unit-header">
+    <span class="unit-num">★</span>
+    <span class="unit-title">Master Cheatsheet — Section Numbers &amp; Key Cases</span>
+    <span class="unit-marks">Quick Recall</span>
+  </div>
+  <div class="unit-body">
+    <div class="cheat-grid">
+      <div class="cheat-card">
+        <h5>ICA 1872 — Key Sections</h5>
+        <ul>
+          <li>2(a) Offer | 2(b) Acceptance</li>
+          <li>2(d) Consideration | 2(e) Agreement</li>
+          <li>2(g) Void Agreement | 2(h) Contract</li>
+          <li>10 Essentials of valid contract</li>
+          <li>11 Capacity | 12 Sound Mind</li>
+          <li>13 Consent | 14 Free Consent</li>
+          <li>15 Coercion | 16 Undue Influence</li>
+          <li>17 Fraud | 18 Misrepresentation</li>
+          <li>20 Bilateral Mistake | 23 Lawful Object</li>
+          <li>25 No Consideration = Void</li>
+          <li>27 Restraint of Trade | 30 Wager</li>
+          <li>31 Contingent | 56 Impossibility</li>
+          <li>68-72 Quasi Contracts</li>
+          <li>124 Indemnity | 125 Rights</li>
+          <li>126 Guarantee | 128 Surety's Liability</li>
+          <li>130 Revocation | 140 Subrogation</li>
+          <li>182 Agent/Principal | 186 Authority</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h5>Partnership Act 1932</h5>
+        <ul>
+          <li>Sec 4 — Definition</li>
+          <li>Sec 9 — Absolute duties</li>
+          <li>Sec 25 — Joint &amp; several liability</li>
+          <li>Sec 29 — Cannot assign interest</li>
+          <li>Mutual agency — MOST IMPORTANT TEST</li>
+          <li>Registration — not compulsory</li>
+          <li>Unregistered firm cannot sue 3rd parties</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h5>Companies Act 2013 — Key Numbers</h5>
+        <ul>
+          <li>Public co: Min 7 members, 3 directors</li>
+          <li>Private co: Min 2, max 200, 2 directors</li>
+          <li>OPC: 1 member, 1 director (Sec 2(62))</li>
+          <li>Max directors = 15 (more by special resolution)</li>
+          <li>Certificate of Incorporation = conclusive evidence</li>
+          <li>Name reserved for 60 days</li>
+          <li>AGM within 9 months (first), 6 months (subsequent)</li>
+          <li>AGM notice: 21 days minimum</li>
+          <li>Ordinary resolution = simple majority</li>
+          <li>Special resolution = 3/4 majority</li>
+          <li>CSR = 2% average net profit of 3 years</li>
+          <li>CSR applies if net worth ≥ ₹500Cr OR turnover ≥ ₹1000Cr OR net profit ≥ ₹5Cr</li>
+        </ul>
+      </div>
+      <div class="cheat-card">
+        <h5>Key Cases — Must Know</h5>
+        <ul>
+          <li><em>Balfour v. Balfour</em> — Social agreements not legal</li>
+          <li><em>Mohori Bibee v. Dharmodas Ghose</em> — Minor's contract void</li>
+          <li><em>Salomon v. Salomon</em> — Separate legal entity</li>
+          <li><em>Ashbury Railway v. Riche</em> — Ultra vires; Object clause</li>
+          <li><em>Royal British Bank v. Turquand</em> — Indoor management</li>
+          <li><em>Mahony v. East Holyford Mining</em> — Indoor management (confirmed)</li>
+          <li><em>Ruben v. Great Fingall</em> — Forgery: exception to indoor mgmt</li>
+          <li><em>Bank of Bihar v. Damodar Prasad</em> — Creditor vs P.D.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="recall-box">
+        <div class="rb-title">⚡ 10-Point Exam Strategy</div>
+        <ol class="points" style="font-size:0.9rem">
+          <li>Always start with a statutory definition (quote the Section number)</li>
+          <li>Give the formula/rule clearly in bold</li>
+          <li>List all points with a distinct heading for each — examiners scan for these</li>
+          <li>Use a relevant case law for every major answer — 1-2 is enough</li>
+          <li>Give a concrete real-life example for each concept</li>
+          <li>Use a comparison table for Fraud vs Misrepresentation, Indemnity vs Guarantee, Wager vs Contingent, MOA vs AOA, Public vs Private Company</li>
+          <li>End with a 2-line conclusion summarizing the legal principle</li>
+          <li>For 10M answers: aim for 5–7 clearly headed points with short paras</li>
+          <li>For 5M answers: definition + 3–4 key points + 1 example</li>
+          <li>Write legibly and leave a line between each point — readability = marks</li>
+        </ol>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>
